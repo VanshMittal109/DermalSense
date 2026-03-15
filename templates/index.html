@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Dermalsense 
+    </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/unicons.css">
+    <link rel="stylesheet" href="../static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../static/css/owl.theme.default.min.css">
+
+    <!-- MAIN STYLE -->
+    <link rel="stylesheet" href="../static/css/tooplate-style.css">
+    
+<!--
+
+Tooplate 2115 Marvel
+
+https://www.tooplate.com/view/2115-marvel
+
+-->
+  </head>
+  <body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-sm navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class='uil uil-user'></i>Dermalsense  </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link"><span data-hover="Check diseases">Check diseases</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#project" class="nav-link"><span data-hover="About">About</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#resume" class="nav-link"><span data-hover="Skin diseases">Skin diseases</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link"><span data-hover="Contact">Contact</span></a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="#team" class="nav-link"><span data-hover="Team">Team</span></a>
+                  </li>
+                </ul>
+
+                <ul class="navbar-nav ml-lg-auto">
+                    <div class="ml-lg-4">
+                      <div class="color-mode d-lg-flex justify-content-center align-items-center">
+                        <i class="color-mode-icon"></i>
+                      </div>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ABOUT -->
+    <section class="about full-screen d-lg-flex justify-content-center align-items-center" id="about">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-7 col-md-12 col-12 d-flex align-items-center">
+                    <div class="about-text">
+                        <small class="small-text">Skin Disease Analyzer  <span class="mobile-block">AI support for early detection</span></small>
+                        <h1 class="hero-title fade-in-up">
+                            AI-Powered Skin Disease Detection
+                        </h1>
+
+                        <p class="hero-subtitle fade-in-up delay-1">
+                            Upload a clear photo of the affected skin area and our deep learning model will analyze it within seconds, helping you understand potential conditions before you visit a dermatologist.
+                        </p>
+
+                        <div class="prediction-card fade-in-up delay-2">
+                          <form id="predictionForm" action="/" method="post" enctype="multipart/form-data">
+                              <div id="drop-area">
+                                  <div class="drop-area-inner">
+                                    <i class="uil uil-image-upload drop-icon"></i>
+                                    <h3 class="drop-area-title">Upload or drag &amp; drop a skin image</h3>
+                                    <p class="drop-area-sub">
+                                      Drag an image here, or
+                                      <span class="link-like" id="browseTrigger">browse from your device</span>.
+                                    </p>
+                                    <!-- Invisible file input field -->
+                                    <input type="file" id="file-input" name="file" accept="image/*" required style="display: none;">
+                                    <!-- Visible button to trigger the file input -->
+                                    <button type="button" class="btn custom-btn drop-btn" id="browseButton">Choose image</button>
+                                    <div class="drop-meta">
+                                      <span class="form-hint">Supported formats: JPG, JPEG, PNG</span>
+                                    </div>
+                                  </div>
+                              </div>
+
+                              <!-- Image preview area -->
+                              <div class="prediction-preview" id="previewContainer">
+                                <img id="preview" src="" alt="Selected image preview">
+                              </div>
+
+                              <div class="prediction-error" id="predictionError"></div>
+
+                              <div class="prediction-footer">
+                                <button type="submit" class="btn custom-btn custom-btn-bg w-100" id="predictButton">
+                                  Analyze image
+                                </button>
+                                <div class="loading-state" id="loadingState" style="display:none;">
+                                  <span class="loading-spinner"></span>
+                                  <span class="loading-text">Analyzing with AI model...</span>
+                                </div>
+                              </div>
+                          </form>
+
+                          <!-- Prediction result -->
+                          <div class="result-card" id="resultCard">
+                              <h3 class="result-title">AI prediction</h3>
+                              <p class="result-placeholder" {% if prediction %}style="display:none;"{% endif %}>
+                                Upload an image above to see the model's prediction here.
+                              </p>
+                              {% if prediction %}
+                                <div class="result-meta">
+                                  <span class="result-label">Predicted condition</span>
+                                  <span class="result-value">{{ prediction }}</span>
+                                </div>
+                                {% if confidence %}
+                                <div class="result-meta">
+                                  <span class="result-label">Confidence</span>
+                                  <span class="result-value">{{ confidence }}%</span>
+                                </div>
+                                {% endif %}
+                                <div class="result-badge" style="margin-top:10px;">
+                                  <span class="result-badge-dot"></span>
+                                  Not a diagnosis. Please consult a dermatologist.
+                                </div>
+                              {% endif %}
+                          </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-12 col-12">
+                    <div class="about-image svg fade-in-up delay-1">
+                        <img src="../static/images/undraw/undraw_software_engineer_lvl5.svg" class="img-fluid" alt="svg image">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / 3D CAROUSEL -->
+    <section class="project py-5 about-carousel-section" id="project">
+        <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-lg-10 text-center mx-auto col-12">
+                  <div class="col-lg-9 mx-auto">
+                    <h2>How Skin Disease Analyzer helps you</h2>
+                    <p class="lead">
+                      A clinically-inspired experience designed to support, not replace, a dermatologist’s judgement.
+                    </p>
+                  </div>
+
+                  <div class="about-carousel-wrapper">
+                    <div class="about-carousel" id="aboutCarousel">
+                      <article class="about-card about-card-0 is-active">
+                        <span class="about-card-label">Step-by-step</span>
+                        <h3>How It Works</h3>
+                        <p>
+                          Securely upload a photo of the affected skin area, our CNN-based model analyzes the image,
+                          and you instantly receive a predicted condition with an interpretable confidence score.
+                        </p>
+                        <div class="about-card-badge">1 • Upload · Analyze · Review</div>
+                      </article>
+
+                      <article class="about-card about-card-1">
+                        <span class="about-card-label">Model performance</span>
+                        <h3>AI Model Accuracy</h3>
+                        <p>
+                          Trained on curated dermatology datasets, the model is optimized to distinguish between
+                          common skin conditions with a focus on precision and recall across multiple classes.
+                        </p>
+                        <div class="about-card-badge">2 • Deep learning · CNN</div>
+                      </article>
+
+                      <article class="about-card about-card-2">
+                        <span class="about-card-label">Clinical impact</span>
+                        <h3>Why Early Detection Matters</h3>
+                        <p>
+                          Identifying changes early can guide faster consultations, reduce complications,
+                          and support better long-term outcomes for patients and clinicians alike.
+                        </p>
+                        <div class="about-card-badge">3 • Triage · Awareness</div>
+                      </article>
+                    </div>
+
+                    <div class="about-carousel-dots" id="aboutCarouselDots" aria-label="About carousel navigation">
+                      <button class="about-carousel-dot is-active" type="button" data-slide="0"></button>
+                      <button class="about-carousel-dot" type="button" data-slide="1"></button>
+                      <button class="about-carousel-dot" type="button" data-slide="2"></button>
+                    </div>
+                  </div>
+              </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="resume py-5 features-section" id="resume">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-4">
+              <div class="col-lg-8 col-12">
+                <h2>Designed for modern AI-assisted care</h2>
+                <p class="mb-0">
+                  Built to feel like a clinical decision-support tool, with a focus on speed, privacy, and reliability.
+                </p>
+              </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 col-12 mb-4">
+                  <div class="feature-card h-100">
+                    <i class="uil uil-bolt-alt"></i>
+                    <h3 class="feature-title">Fast AI Prediction</h3>
+                    <p class="feature-text">
+                      Receive a model prediction in seconds so you can quickly triage skin concerns and decide next steps.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-4 col-12 mb-4">
+                  <div class="feature-card h-100">
+                    <i class="uil uil-shield-check"></i>
+                    <h3 class="feature-title">Secure &amp; Private</h3>
+                    <p class="feature-text">
+                      Images stay within this experience; no external sharing or third‑party integrations are introduced.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-md-4 col-12 mb-4">
+                  <div class="feature-card h-100">
+                    <i class="uil uil-brain"></i>
+                    <h3 class="feature-title">Reliable AI Model</h3>
+                    <p class="feature-text">
+                      Powered by a convolutional neural network trained on labeled dermatology images across multiple classes.
+                    </p>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact py-5" id="contact">
+      <div class="container">
+        <div class="row">
+          
+          <div class="col-lg-5 mr-lg-5 col-12">
+            <div class="google-map w-100">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12088.558402180099!2d-73.99373482142036!3d40.75895421922642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855b8fb3083%3A0xa0f9aef176042a5c!2sTheater+District%2C+New+York%2C+NY%2C+USA!5e0!3m2!1sen!2smm!4v1549875377188" width="400" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
+            </div>
+
+            <div class="contact-info d-flex justify-content-between align-items-center py-4 px-lg-5">
+                <div class="contact-info-item">
+                  <h3 class="mb-3 text-white">Say hello</h3>
+                  <p class="footer-text mb-0">010 020 0960</p>
+                  <p><a href="mailto:hello@company.co">hello@company.co</a></p>
+                </div>
+
+                <ul class="social-links">
+                     <li><a href="#" class="uil uil-dribbble" data-toggle="tooltip" data-placement="left" title="Dribbble"></a></li>
+                     <li><a href="#" class="uil uil-instagram" data-toggle="tooltip" data-placement="left" title="Instagram"></a></li>
+                     <li><a href="#" class="uil uil-youtube" data-toggle="tooltip" data-placement="left" title="Youtube"></a></li>
+                </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-12">
+            <div class="contact-form">
+              <h2 class="mb-4">Any Issue Related to Skin ? Let's talk</h2>
+
+              <form action="" method="get">
+                <div class="row">
+                  <div class="col-lg-6 col-12">
+                    <input type="text" class="form-control" name="name" placeholder="Your Name" id="name">
+                  </div>
+
+                  <div class="col-lg-6 col-12">
+                    <input type="email" class="form-control" name="email" placeholder="Email" id="email">
+                  </div>
+
+                  <div class="col-12">
+                    <textarea name="message" rows="6" class="form-control" id="message" placeholder="Message"></textarea>
+                  </div>
+
+                  <div class="ml-lg-auto col-lg-5 col-12">
+                    <input type="submit" class="form-control submit-btn" value="Send Button">
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+<!-- team members-->
+  <!-- CONTACT -->
+  <section class="contact py-5" id="team">
+    <div>
+        <h1>Meet Our Team</h1>
+    </div>
+    <div class="team-grid">
+        <div class="team-member">
+            <img src="../static/images/project/.jpeg" alt="Team Member 2">
+            <h3>Sudarshan Kumar</h3>
+            <p>Model Traning & Collecting Data</p>
+        </div>
+        <div class="team-member">
+          <img src="../static/images/project/Bhoomi.jpeg" alt="Team Member 2">
+          <h3>Bhoomi Singh</h3>
+          <p>Data cleaning & Model Traning</p>
+      </div>
+      <div class="team-member">
+        <img src="../static/images/project/Vansh.jpeg" alt="Team Member 2">
+        <h3>Vansh Mittal</h3>
+        <p>UI/UX designing &amp; Front-End Integration </p>
+      </div>
+
+    </div>
+</section>
+
+<style>
+    #team.contact {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .team-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    .team-member {
+        border: 1px solid #ddd;
+        padding: 20px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+        background-color: #ffffff;
+        width: 230px;
+    }
+
+    .team-member img {
+        width: 100%;
+        height: auto;
+        border-radius: 999px;
+        margin-bottom: 15px;
+        object-fit: cover;
+    }
+
+    .team-member h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .team-member p {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 0;
+    }
+</style>
+
+
+    <!-- FOOTER -->
+     <footer class="footer py-4">
+          <div class="container">
+               <div class="row">
+                    <div class="col-lg-12 col-12 text-center">   
+                        <p class="footer-title mb-1">Skin Disease Analyzer</p>
+                        <p class="footer-tagline mb-0">Built with AI for Early Detection</p>
+                    </div>
+               </div>
+          </div>
+     </footer>
+
+    <script src="../static/js/jquery-3.3.1.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/Headroom.js"></script>
+    <script src="../static/js/jQuery.headroom.js"></script>
+    <script src="../static/js/owl.carousel.min.js"></script>
+    <script src="../static/js/smoothscroll.js"></script>
+    <script src="../static/js/custom.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Prediction / upload interactions
+        var dropArea = document.getElementById('drop-area');
+        var fileInput = document.getElementById('file-input');
+        var previewContainer = document.getElementById('previewContainer');
+        var previewImg = document.getElementById('preview');
+        var errorBox = document.getElementById('predictionError');
+        var form = document.getElementById('predictionForm');
+        var loadingState = document.getElementById('loadingState');
+        var predictButton = document.getElementById('predictButton');
+        var browseButton = document.getElementById('browseButton');
+        var browseTrigger = document.getElementById('browseTrigger');
+
+        function clearError() {
+          if (errorBox) {
+            errorBox.style.display = 'none';
+            errorBox.textContent = '';
+          }
+        }
+
+        function showError(message) {
+          if (!errorBox) return;
+          errorBox.textContent = message;
+          errorBox.style.display = 'block';
+        }
+
+        function setPreview(file) {
+          if (!previewContainer || !previewImg) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            previewImg.src = e.target.result;
+            previewContainer.style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        }
+
+        function handleFiles(files) {
+          if (!files || !files.length) {
+            return;
+          }
+          var file = files[0];
+          if (!file.type || !file.type.startsWith('image/')) {
+            if (previewContainer) {
+              previewContainer.style.display = 'none';
+            }
+            showError('Please upload a valid image file (JPG, JPEG, PNG).');
+            if (fileInput) {
+              fileInput.value = '';
+            }
+            return;
+          }
+
+          clearError();
+
+          // Mirror dropped file into the hidden input so it's submitted with the form
+          if (fileInput && fileInput.files !== files) {
+            var dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            fileInput.files = dataTransfer.files;
+          }
+
+          setPreview(file);
+        }
+
+        if (browseButton && fileInput) {
+          browseButton.addEventListener('click', function () {
+            fileInput.click();
+          });
+        }
+
+        if (browseTrigger && fileInput) {
+          browseTrigger.addEventListener('click', function () {
+            fileInput.click();
+          });
+        }
+
+        if (fileInput) {
+          fileInput.addEventListener('change', function (e) {
+            if (e.target.files && e.target.files.length) {
+              handleFiles(e.target.files);
+            }
+          });
+        }
+
+        if (dropArea) {
+          ['dragenter', 'dragover'].forEach(function (eventName) {
+            dropArea.addEventListener(eventName, function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              dropArea.classList.add('drop-area-active');
+            });
+          });
+
+          ['dragleave', 'dragend', 'drop'].forEach(function (eventName) {
+            dropArea.addEventListener(eventName, function (e) {
+              if (eventName !== 'drop') {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+              dropArea.classList.remove('drop-area-active');
+            });
+          });
+
+          dropArea.addEventListener('drop', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var dt = e.dataTransfer;
+            if (!dt || !dt.files) return;
+            handleFiles(dt.files);
+          });
+        }
+
+        if (form && predictButton) {
+          form.addEventListener('submit', function (e) {
+            clearError();
+            if (!fileInput || !fileInput.files || !fileInput.files.length) {
+              e.preventDefault();
+              showError('Please select a skin image before requesting a prediction.');
+              return;
+            }
+
+            // Show loading state while backend processes the image
+            if (loadingState) {
+              loadingState.style.display = 'flex';
+            }
+            predictButton.disabled = true;
+            predictButton.textContent = 'Analyzing...';
+          });
+        }
+
+        // 3D About carousel
+        var carousel = document.getElementById('aboutCarousel');
+        var dotsContainer = document.getElementById('aboutCarouselDots');
+        if (carousel && dotsContainer) {
+          var cards = carousel.querySelectorAll('.about-card');
+          var dots = dotsContainer.querySelectorAll('.about-carousel-dot');
+          var activeIndex = 0;
+          var rotationStep = 120;
+          var autoInterval = null;
+
+          function updateCarousel(newIndex) {
+            activeIndex = newIndex;
+            cards.forEach(function (card, index) {
+              var rotation = (index - activeIndex) * rotationStep;
+              card.style.setProperty('--rotation', rotation + 'deg');
+              card.classList.toggle('is-active', index === activeIndex);
+            });
+            dots.forEach(function (dot, index) {
+              dot.classList.toggle('is-active', index === activeIndex);
+            });
+          }
+
+          function goTo(index) {
+            if (!cards.length) return;
+            var bounded = ((index % cards.length) + cards.length) % cards.length;
+            updateCarousel(bounded);
+          }
+
+          dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+              var slide = parseInt(dot.getAttribute('data-slide'), 10);
+              if (!isNaN(slide)) {
+                goTo(slide);
+              }
+            });
+          });
+
+          updateCarousel(0);
+          autoInterval = setInterval(function () {
+            goTo(activeIndex + 1);
+          }, 6000);
+        }
+      });
+    </script>
+    <!-- 
+    <script src="{{ url_for('static', filename='index.js') }}"></script> -->
+
+  </body>
+</html>
