@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Login / Register - Dermalsense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  </head>
+  <body>
+    <div class="container" style="max-width: 900px; margin-top: 40px; margin-bottom: 60px;">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <h2 class="mb-3">AI Skin Disease Predictor</h2>
+
+          {% if error %}
+            <div class="alert alert-danger" role="alert">{{ error }}</div>
+          {% endif %}
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Login</h4>
+                  <form method="post" action="{{ url_for('auth') }}">
+                    <input type="hidden" name="action" value="login">
+
+                    <div class="form-group">
+                      <label for="loginEmail">Email</label>
+                      <input type="email" class="form-control" id="loginEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group mt-3">
+                      <label for="loginPassword">Password</label>
+                      <input type="password" class="form-control" id="loginPassword" name="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mt-4">Login</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Register</h4>
+                  <form method="post" action="{{ url_for('auth') }}" id="registerForm">
+                    <input type="hidden" name="action" value="register">
+
+                    <div class="form-group">
+                      <label for="role">Role</label>
+                      <select class="form-control" id="role" name="role" required>
+                        <option value="user" selected>User</option>
+                        <option value="doctor">Doctor</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group mt-3">
+                      <label for="regName">Name</label>
+                      <input type="text" class="form-control" id="regName" name="name" required>
+                    </div>
+
+                    <div class="form-group mt-3">
+                      <label for="regEmail">Email</label>
+                      <input type="email" class="form-control" id="regEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group mt-3">
+                      <label for="regPassword">Password</label>
+                      <input type="password" class="form-control" id="regPassword" name="password" required>
+                    </div>
+
+                    <div id="doctorFields" style="display:none;">
+                      <hr />
+                      <h5>Doctor details</h5>
+
+                      <div class="form-group mt-3">
+                        <label for="address">Clinic Address</label>
+                        <input type="text" class="form-control" id="address" name="address" placeholder="e.g., 12 Main Street" />
+                      </div>
+
+                      <div class="form-group mt-3">
+                        <label>Latitude</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="latitude"
+                          name="latitude"
+                          inputmode="decimal"
+                          maxlength="60"
+                          placeholder="e.g., 28.613900000000000000000000000000"
+                        >
+                      </div>
+
+                      <div class="form-group mt-3">
+                        <label>Longitude</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="longitude"
+                          name="longitude"
+                          inputmode="decimal"
+                          maxlength="60"
+                          placeholder="e.g., 77.209000000000000000000000000000"
+                        >
+                      </div>
+
+                      <div class="mt-3 d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary" id="useLocationBtn">
+                          Use my location
+                        </button>
+                      </div>
+                      <div id="geoStatus" class="mt-2" style="color:#6b7280;"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 mt-4">Create account</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <a href="{{ url_for('predict') }}">Go to Prediction Page</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var roleSelect = document.getElementById('role');
+        var doctorFields = document.getElementById('doctorFields');
+        var useLocationBtn = document.getElementById('useLocationBtn');
+        var geoStatus = document.getElementById('geoStatus');
+        var latInput = document.getElementById('latitude');
+        var lonInput = document.getElementById('longitude');
+
+        function setDoctorFieldsVisible(visible) {
+          doctorFields.style.display = visible ? 'block' : 'none';
+        }
+
+        if (roleSelect) {
+          roleSelect.addEventListener('change', function () {
+            setDoctorFieldsVisible(roleSelect.value === 'doctor');
+          });
+          setDoctorFieldsVisible(roleSelect.value === 'doctor');
+        }
+
+        if (useLocationBtn) {
+          useLocationBtn.addEventListener('click', function () {
+            if (!navigator.geolocation) {
+              geoStatus.textContent = 'Geolocation is not supported by your browser.';
+              return;
+            }
+
+            geoStatus.textContent = 'Requesting location...';
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                var coords = pos && pos.coords ? pos.coords : {};
+                if (typeof coords.latitude === 'number') latInput.value = coords.latitude;
+                if (typeof coords.longitude === 'number') lonInput.value = coords.longitude;
+                geoStatus.textContent = 'Location captured.';
+              },
+              function (err) {
+                if (err && err.code === err.PERMISSION_DENIED) {
+                  geoStatus.textContent = 'Location permission denied.';
+                } else {
+                  geoStatus.textContent = 'Could not fetch location.';
+                }
+              },
+              { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+            );
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+

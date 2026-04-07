@@ -1,0 +1,172 @@
+/* Orange Design System (beginner-friendly overrides) */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap");
+
+:root{
+  --primary: #ff7a00;
+  --secondary: #ff9a3c;
+  --bg: #fff5eb;
+  --text: #2c2c2c;
+
+  --card-radius: 16px;
+  --btn-radius: 12px;
+  --shadow-sm: 0 10px 24px rgba(44,44,44,0.10);
+  --shadow-md: 0 18px 40px rgba(44,44,44,0.14);
+  --grad: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+body{
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Links / highlights */
+a:hover{ color: var(--primary) !important; }
+.animated-item{ color: var(--primary) !important; }
+
+/* Global card polish */
+.prediction-card,
+.result-card,
+.feature-card,
+.about-card,
+.team-member,
+.auth-modal{
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Hover lift animation for cards */
+.feature-card,
+.team-member,
+.about-card{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover,
+.team-member:hover,
+.about-card:hover{
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Buttons (site + auth) */
+.custom-btn.custom-btn-bg,
+.auth-primary-btn,
+.auth-login-btn{
+  background: var(--grad) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 999px;
+  box-shadow: 0 14px 30px rgba(255, 122, 0, 0.25) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.custom-btn.custom-btn-bg:hover,
+.auth-primary-btn:hover,
+.auth-login-btn:hover{
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 18px 44px rgba(255, 122, 0, 0.32) !important;
+  filter: brightness(0.98);
+}
+
+.custom-btn{
+  border-radius: 999px !important;
+}
+
+.auth-secondary-btn{
+  border-radius: var(--btn-radius) !important;
+  border: 1px solid rgba(44,44,44,0.12) !important;
+  background: rgba(255, 122, 0, 0.08) !important;
+  color: var(--text) !important;
+  font-weight: 800 !important;
+}
+.auth-secondary-btn:hover{
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Tabs */
+.auth-tab.is-active{
+  background: rgba(255, 122, 0, 0.12) !important;
+  border-color: rgba(255, 122, 0, 0.30) !important;
+}
+.auth-tab-slider{
+  background: rgba(255, 122, 0, 0.10) !important;
+  border-color: rgba(255, 122, 0, 0.22) !important;
+}
+
+/* Modal overlay */
+.auth-overlay{
+  background: rgba(44,44,44,0.55) !important;
+}
+.auth-close:hover{
+  background: rgba(255, 122, 0, 0.14) !important;
+}
+
+/* Simple fade/slide on load helper */
+.fade-in-up{
+  animation: orangeFadeUp 0.5s ease both;
+}
+@keyframes orangeFadeUp{
+  from{ opacity:0; transform: translateY(14px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Doctor cards grid (used by JS) */
+.doctor-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (max-width: 992px){
+  .doctor-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px){
+  .doctor-grid{ grid-template-columns: 1fr; }
+}
+
+.doctor-card{
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(44,44,44,0.08);
+  border-radius: var(--card-radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.doctor-card:hover{
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: var(--shadow-md);
+}
+.doctor-card h4{
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+.doctor-meta{
+  font-size: 13px;
+  color: rgba(44,44,44,0.75);
+  margin-bottom: 6px;
+}
+.doctor-actions{
+  margin-top: 10px;
+  display:flex;
+  gap:10px;
+}
+.btn-orange{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--btn-radius);
+  border: 0;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 900;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  box-shadow: 0 14px 30px rgba(255, 122, 0, 0.22);
+}
+.btn-orange:hover{
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(255, 122, 0, 0.30);
+  filter: brightness(0.98);
+}
+
